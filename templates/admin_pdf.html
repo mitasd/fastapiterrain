@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Izveštaj</title>
+<style>
+ body {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+ }
+ h2 { margin-bottom: 5px; }
+ h3 { margin-top: 25px; margin-bottom: 8px; color: #0d6efd; }
+
+ table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 11px;
+    table-layout: fixed;   /* obavezno, da <colgroup> radi */
+ }
+ th, td {
+    padding: 6px;
+    border-bottom: 1px solid #ccc;
+    white-space: normal;       /* ✅ dozvoli prelamanje teksta */
+    word-break: break-word;    /* ✅ puca reči ako su predugačke */
+ }
+ th {
+    background-color: #0d6efd;
+    color: white;
+    text-align: center;
+ }
+ td {
+    vertical-align: top;
+ }
+
+ .weekend {
+    background-color: #d4edda; /* svetlozelena za vikend */
+ }
+
+ .legend-box {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: #d4edda;
+    border: 1px solid #ccc;
+    margin-right: 5px;
+ }
+</style>
+
+</head>
+<body>
+<h2>TERENI {{ month_name }} {{ selected_year }}</h2>
+
+    {% if filter_info %}
+        <p>Prikazani podaci za period: {{ filter_info }}</p>
+    {% endif %}
+
+    <br><br>
+
+    {% for uname, entries in grouped_data.items() %}
+        <h3>{{ uname }}</h3>
+        <table>
+             <colgroup>
+    <col style="width:40px">    <!-- Br. -->
+    <col style="width:65%">     <!-- Teren -->
+    <col style="width:25%">     <!-- Datum -->
+        </colgroup>
+            <tr>
+                <th>Br.</th>
+                <th>Teren</th>
+                <th>Datum</th>
+            </tr>
+            {% for item in entries %}
+            <tr class="{% if '(VIKEND)' in item.datum %}weekend{% endif %}">
+                <td>{{ loop.index }}</td>
+                <td>{{ item.teren }}</td>
+                <td>{{ item.datum }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p><b>Broj dana:</b> {{ entries|length }}</p>
+
+    {% endfor %}
+</body>
+</html>
